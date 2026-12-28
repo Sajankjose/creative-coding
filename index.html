@@ -3,16 +3,16 @@
 :root{color-scheme:dark;--bg:#111213;--panel:#181a1b;--line:#303334;--muted:#a0a6a6;--accent:#d0ed9a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f2eb;font:14px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button,select{border:1px solid #414648;background:#202324;color:inherit;border-radius:8px;padding:9px 12px;cursor:pointer}button:hover{border-color:#aabbac}button:disabled{opacity:.45;cursor:not-allowed}button.active{background:var(--accent);color:#151b11;border-color:var(--accent)}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);gap:16px}.brand{font-size:20px;letter-spacing:-1px;font-weight:650}.brand em{font-style:normal;color:var(--accent)}.sub{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.tools{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100dvh - 76px)}.stage{position:relative;min-height:660px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,#242728 0,#131515 58%,#0c0d0e 100%)}#art{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#art:active{cursor:grabbing}.stage[data-bg="white"]{background:#fff}.stage[data-bg="transparent"]{background-color:#fff;background-image:conic-gradient(#e3e6e8 25%,#fff 0 50%,#e3e6e8 0 75%,#fff 0);background-size:24px 24px}.stage[data-bg] .stage-label b{color:#394840}.stage[data-bg] .stage-label span,.stage[data-bg] .hint,.stage[data-bg] .stats{color:#53605a}.stage-label{position:absolute;top:23px;left:25px;pointer-events:none}.stage-label b{font-size:11px;letter-spacing:.15em;color:var(--accent)}.stage-label span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.hint{position:absolute;bottom:20px;left:24px;color:#a6adab;font-size:12px;pointer-events:none}.stats{position:absolute;bottom:20px;right:22px;color:#a6adab;font:12px ui-monospace,monospace;pointer-events:none}.side{padding:22px;background:var(--panel);border-left:1px solid var(--line);overflow:auto}h2{font-size:16px;margin:0 0 15px;font-weight:600}.source{display:flex;align-items:center;gap:12px;margin-bottom:22px}.source img{width:56px;height:68px;object-fit:cover;border-radius:6px}.source strong{font-weight:550}.source small{display:block;color:var(--muted);margin-top:4px}.group{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.label{display:flex;justify-content:space-between;align-items:center;color:#d6d9d5;font-size:13px;margin-bottom:8px}.val{color:var(--accent);font:12px ui-monospace,monospace}input[type=range]{display:block;width:100%;accent-color:var(--accent);margin:0 0 17px} .segments{display:flex;gap:5px;margin-bottom:17px}.segments button{flex:1;padding:8px 3px;font-size:12px}select{width:100%;margin-bottom:12px}.toggle{display:flex;align-items:center;justify-content:space-between;margin:9px 0;color:#d6d9d5}.toggle input{accent-color:var(--accent);width:16px;height:16px}.note{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 0}.export-status{position:absolute;left:50%;bottom:55px;transform:translateX(-50%);background:#242828e8;border:1px solid #414848;border-radius:10px;padding:10px 15px;color:var(--accent);font-size:12px;white-space:nowrap;pointer-events:none}.error{position:absolute;top:45%;left:15%;right:15%;text-align:center;color:#ffcbaf;display:none}.stage:fullscreen{width:100vw;height:100vh}.stage:fullscreen .stage-label{top:25px}.whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#25d366;border-color:#25d366;color:#062c16;font-weight:650}.whatsapp:hover{background:#3bdd7b;border-color:#3bdd7b}dialog{color:#f3f2eb;background:#1b1e1e;border:1px solid #414848;border-radius:16px;width:min(410px,calc(100vw - 28px));padding:22px;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.share-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.share-head h2{margin:0}.share-preview{display:block;width:170px;height:170px;object-fit:contain;margin:18px auto;border-radius:10px;background-color:#fff;background-image:conic-gradient(#e3e6e8 25%,#fff 0 50%,#e3e6e8 0 75%,#fff 0);background-size:20px 20px}.share-actions{display:grid;gap:8px;margin-top:16px}.share-actions button,.share-actions a{width:100%;text-align:center;padding:12px}.share-actions a{display:block;border:1px solid #414648;border-radius:8px;text-decoration:none;color:inherit}.share-actions a:hover{border-color:#aabbac}.share-actions [hidden]{display:none}.share-help{color:var(--muted);font-size:13px}.primary{background:#d0ed9a;color:#121810;border-color:#d0ed9a;font-weight:600}@media(max-width:800px){header{height:auto;min-height:76px;padding:14px 16px;align-items:flex-start}.brand{font-size:18px}.tools{justify-content:flex-end}.tools button{font-size:12px;padding:7px 9px}.layout{grid-template-columns:1fr}.stage{min-height:520px;height:65vh}.side{border-left:0;border-top:1px solid var(--line)}.stage-label{top:14px;left:14px}.hint{left:14px;bottom:12px}.stats{right:14px;bottom:12px}}
 </style></head><body>
 <header><div><div class="brand">SELF <em>/</em> ALGORITHM</div><div class="sub">Portrait lab · Experiment 01</div></div><div class="tools"><button id="reset">Reset</button><button id="full">Fullscreen</button><button id="export">Save PNG</button><button id="gifExport">Save GIF</button><button id="shareWhatsApp" class="whatsapp" aria-label="Share animated GIF on WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-2.8.7.7-2.8-.2-.4A8 8 0 1 1 12 20Zm4.6-5.9c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.7.9c-.2.2-.3.2-.6.1-1.5-.6-2.7-1.6-3.5-3-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.4.1-.6l-.8-1.9c-.2-.5-.4-.5-.6-.5H8c-.3 0-.6.1-.9.4-.8.8-.8 2 .1 3.4 1.4 2.6 3.5 4.3 6 5.3 1.5.6 2.5.5 3.3-.4.4-.4.6-1 .5-1.3 0-.2-.2-.3-.4-.4Z"/></svg><span>WhatsApp</span></button></div></header>
-<main class="layout"><section class="stage" id="stage" data-bg="white"><canvas id="art"></canvas><div class="stage-label"><b>BRIGHTNESS → GEOMETRY</b><span>Generative self-portrait</span></div><div class="hint">Drag to orbit · Scroll / pinch to zoom</div><div class="stats" id="stats">Loading…</div><div id="exportStatus" role="status" aria-live="polite" class="export-status" hidden></div><div class="error" id="error"></div></section>
+<main class="layout"><section class="stage" id="stage" data-bg="white"><canvas id="art"></canvas><div class="stage-label"><b>IMAGE → GEOMETRY</b><span>Generative self-portrait</span></div><div class="hint">Drag to orbit · Scroll / pinch to zoom</div><div class="stats" id="stats">Loading…</div><div id="exportStatus" role="status" aria-live="polite" class="export-status" hidden></div><div class="error" id="error"></div></section>
 <aside class="side"><h2>Portrait controls</h2><div class="source"><img id="thumb" alt="Original photograph"><div><strong>Your photograph</strong><small>Image sampled locally</small><button id="upload" style="margin-top:6px;padding:4px 8px;font-size:11px">Change photo</button><input id="file" type="file" accept="image/*" hidden></div></div>
 <div class="group"><div class="label">Geometry</div><div class="segments" id="shape"><button data-shape="cube" class="active">Cubes</button><button data-shape="sphere">Spheres</button><button data-shape="pin">Pins</button></div>
-<div class="label">Density <span class="val" id="densityV"></span></div><input id="density" type="range" min="36" max="150" value="108">
-<div class="label">Depth <span class="val" id="depthV"></span></div><input id="depth" type="range" min="0" max="240" value="105">
+<div class="label">Depth mapping</div><select id="depthMode"><option value="face" selected>Face relief · outward</option><option value="brightness">Brightness · abstract</option></select><details id="faceFrameControls" hidden style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--muted);font-size:12px">Adjust face framing</summary><div class="label" style="margin-top:12px">Horizontal centre</div><input id="faceX" type="range" min="0" max="100" step=".5" value="50"><div class="label">Vertical centre</div><input id="faceY" type="range" min="0" max="100" step=".5" value="42"><div class="label">Face width</div><input id="faceW" type="range" min="10" max="100" step=".5" value="40"><button id="autoFrame" style="width:100%;font-size:12px">Auto frame</button><p class="note">Adjust the oval to align the forehead, eyes, nose and chin.</p></details><div class="label">Density <span class="val" id="densityV"></span></div><input id="density" type="range" min="36" max="150" value="108">
+<div class="label">Depth <span class="val" id="depthV"></span></div><input id="depth" type="range" min="0" max="240" value="160">
 <div class="label">Object size <span class="val" id="sizeV"></span></div><input id="size" type="range" min="25" max="160" value="95">
 <div class="label">Contrast <span class="val" id="contrastV"></span></div><input id="contrast" type="range" min="60" max="200" value="135">
 <div class="label">Dark pixel cutoff <span class="val" id="cutoffV"></span></div><input id="cutoff" type="range" min="0" max="70" value="4"></div>
 <div class="group"><div class="label">Palette</div><select id="palette"><option value="0">Silver / graphite</option><option value="1">Original colour</option><option value="2">Copper / amber</option><option value="3">Ice / electric blue</option></select><div class="label">Background (preview & export)</div><select id="exportBg"><option value="white" selected>White</option><option value="transparent">Transparent</option></select><label class="toggle">Auto orbit <input type="checkbox" id="auto" checked></label><label class="toggle">Breathing motion <input type="checkbox" id="wave"></label><label class="toggle">Reverse depth <input type="checkbox" id="reverse"></label></div>
-<div class="group"><h2 style="font-size:13px;margin-bottom:5px">How it works</h2><p class="note">Each point is a pixel sampled from the image. Its brightness controls its size and position along the Z-axis. This is a relief sculpture, not a facial scan.</p><p class="note">Your original photo stays in this file; new uploads are processed in your browser.</p><p class="note">Save GIF creates a slow 12-second, full 360° rotation of your current sculpture. Choose White or Transparent for GIF and PNG exports. Tap WhatsApp to share the animated file.</p></div></aside></main>
+<div class="group"><h2 style="font-size:13px;margin-bottom:5px">How it works</h2><p class="note">Face relief uses an approximate anatomical depth template: nose, forehead, cheeks, lips and chin project toward the viewer; eyes and edges recede. Brightness still controls object size and colour. Switch to Brightness for the original abstract effect. This is a stylised relief, not a measured 3D scan.</p><p class="note">Your original photo stays in this file; new uploads are processed in your browser.</p><p class="note">Save GIF creates a slow 12-second, full 360° rotation of your current sculpture. Choose White or Transparent for GIF and PNG exports. Tap WhatsApp to share the animated file.</p></div></aside></main>
 <dialog id="shareDialog" aria-labelledby="shareTitle">
   <div class="share-head"><h2 id="shareTitle">Share your animated portrait</h2><button id="shareClose" aria-label="Close sharing">✕</button></div>
   <img class="share-preview" id="sharePreview" alt="Generated animated portrait">
@@ -37,10 +37,11 @@ layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 xy;
 layout(location=3) in vec3 rgb;
-uniform float uDepth,uSize,uSpacing,uContrast,uCutoff,uYaw,uPitch,uAspect,uZoom,uTime,uWave,uReverse,uShape;
+layout(location=4) in float faceZ;
+uniform float uDepth,uSize,uSpacing,uContrast,uCutoff,uYaw,uPitch,uAspect,uZoom,uTime,uWave,uReverse,uShape,uFaceMode;
 out vec3 vColor;out vec3 vNormal;out float vLight;out float vValid;
 vec3 adjust(vec3 p){float c=cos(uYaw),s=sin(uYaw);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);c=cos(uPitch);s=sin(uPitch);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
-void main(){float raw=dot(rgb,vec3(.299,.587,.114));float b=clamp((raw-.5)*uContrast+.5,0.,1.);vValid=step(uCutoff,raw);float q=uSpacing*uSize*(.35+.83*pow(b,.65));float z=(b-.48)*uDepth*uReverse;z+=sin(xy.x*.035+xy.y*.028+uTime*1.4)*uWave*7.;vec3 sc=vec3(q,q,q);if(uShape==2.)sc=vec3(q*.68,q*.68,q*(1.2+4.*b));vec3 world=vec3(xy,z)+position*sc;vec3 r=adjust(world);float dist=720.;float persp=dist/(dist-r.z);gl_Position=vec4(r.x*persp*uZoom/(300.*uAspect),-r.y*persp*uZoom/300.,-r.z/900.,1.);vColor=rgb;vLight=b;vNormal=normalize(adjust(normal/sc));if(vValid<.5)gl_Position=vec4(3.,3.,3.,1.);}
+void main(){float raw=dot(rgb,vec3(.299,.587,.114));float b=clamp((raw-.5)*uContrast+.5,0.,1.);vValid=step(uCutoff,raw);float q=uSpacing*uSize*(.35+.83*pow(b,.65));float z=mix(b-.48,faceZ-.35+0.06*(b-.5),uFaceMode)*uDepth*uReverse;z+=sin(xy.x*.035+xy.y*.028+uTime*1.4)*uWave*7.;vec3 sc=vec3(q,q,q);if(uShape==2.)sc=vec3(q*.68,q*.68,q*(1.2+4.*b));vec3 world=vec3(xy,z)+position*sc;vec3 r=adjust(world);float dist=720.;float persp=dist/(dist-r.z);gl_Position=vec4(r.x*persp*uZoom/(300.*uAspect),-r.y*persp*uZoom/300.,-r.z/900.,1.);vColor=rgb;vLight=b;vNormal=normalize(adjust(normal/sc));if(vValid<.5)gl_Position=vec4(3.,3.,3.,1.);}
 `;
 const frag=`#version 300 es
 precision highp float;in vec3 vColor;in vec3 vNormal;in float vLight;in float vValid;uniform int uPalette;out vec4 outColor;
@@ -48,22 +49,94 @@ void main(){if(vValid<.5)discard;vec3 n=normalize(vNormal);float light=.35+.65*m
 `;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
-const U={};for(let k of ['Depth','Size','Spacing','Contrast','Cutoff','Yaw','Pitch','Aspect','Zoom','Time','Wave','Reverse','Shape','Palette'])U[k]=gl.getUniformLocation(prog,'u'+k);
-const vao=gl.createVertexArray();gl.bindVertexArray(vao);const mesh=gl.createBuffer(),instances=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,20,0);gl.vertexAttribDivisor(2,1);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,3,gl.FLOAT,false,20,8);gl.vertexAttribDivisor(3,1);gl.enable(gl.DEPTH_TEST);
+const U={};for(let k of ['Depth','Size','Spacing','Contrast','Cutoff','Yaw','Pitch','Aspect','Zoom','Time','Wave','Reverse','Shape','FaceMode','Palette'])U[k]=gl.getUniformLocation(prog,'u'+k);
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);const mesh=gl.createBuffer(),instances=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,24,0);gl.vertexAttribDivisor(2,1);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,3,gl.FLOAT,false,24,8);gl.vertexAttribDivisor(3,1);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.FLOAT,false,24,20);gl.vertexAttribDivisor(4,1);gl.enable(gl.DEPTH_TEST);
 let vertexCount=0,count=0,spacing=1,shape='cube',photo=new Image(),original=true,ready=false;
 function getMesh(type){let a=[];const put=(p,n)=>a.push(...p,...n);if(type==='sphere'){let stacks=8,slices=12;function p(i,j){let ph=i*Math.PI/stacks,th=j*2*Math.PI/slices;return [Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)]}for(let i=0;i<stacks;i++)for(let j=0;j<slices;j++){let a1=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1);for(let n of [a1,b,c,a1,c,d])put(n.map(x=>x*.5),n)}}else{const faces=[[[1,0,0],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5],[.5,-.5,.5]],[[-1,0,0],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5],[-.5,-.5,-.5]],[[0,1,0],[-.5,.5,-.5],[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5]],[[0,-1,0],[-.5,-.5,.5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5]],[[0,0,1],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],[[0,0,-1],[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]];for(let [n,p,q,r,s] of faces)for(let v of [p,q,r,p,r,s])put(v,n)}return new Float32Array(a)}
 function setShape(s){shape=s;let data=getMesh(s);vertexCount=data.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('active',b.dataset.shape===s))}
 setShape('cube');
-const settings={density:108,depth:105,size:95,contrast:135,cutoff:4,palette:0,exportBg:'white'};
+const settings={density:108,depth:160,size:95,contrast:135,cutoff:4,palette:0,depthMode:'face',exportBg:'white'};
 function syncBackground(){stage.dataset.bg=$('exportBg').value}
 $('exportBg').addEventListener('change',syncBackground);syncBackground();
 function updateLabels(){for(let k of ['density','depth','size','contrast','cutoff'])$(k+'V').textContent=$(k).value+(k==='size'||k==='contrast'?'%':'')}
-function resample(){if(!ready)return;let c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});let d=+$('density').value;let ratio=original?550/660:photo.width/photo.height;const h=d,w=Math.max(12,Math.round(h*ratio));c.width=w;c.height=h;ctx.clearRect(0,0,w,h);
+// Anatomical relief expressed in normalized face coordinates.
+// x: -1 left to +1 right; t: 0 crown to 1 chin.
+function anatomicalDepth(x,t){
+  const bell=(a,b,sx,sy)=>Math.exp(-(((x-a)/sx)**2+((t-b)/sy)**2));
+  const rounded=Math.sqrt(Math.max(0,1-(x*.98)**2-((t-.49)/.64)**2));
+  let z=.09+.48*rounded;
+  z+=.16*bell(0,.24,.60,.20); // forehead
+  z+=.17*bell(0,.51,.14,.17); // nasal bridge
+  z+=.56*bell(0,.62,.15,.085); // tip of nose
+  z+=.15*(bell(-.37,.60,.25,.15)+bell(.37,.60,.25,.15)); // cheeks
+  z-=.22*(bell(-.35,.43,.20,.085)+bell(.35,.43,.20,.085)); // eye sockets
+  z+=.15*bell(0,.77,.29,.09); // lips
+  z+=.21*bell(0,.88,.31,.09); // chin
+  return Math.max(.01,Math.min(1.25,z));
+}
+// Estimate a central portrait crop from skin-colour distribution; sliders allow correction.
+function estimateFrame(){
+  if(!ready||original)return;
+  const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+  const scale=Math.min(1,180/Math.max(photo.width,photo.height)),w=Math.round(photo.width*scale),h=Math.round(photo.height*scale);
+  c.width=w;c.height=h;ctx.drawImage(photo,0,0,w,h);
+  const p=ctx.getImageData(0,0,w,h).data,rows=[];
+  for(let y=0;y<Math.floor(h*.83);y++){
+    let xs=[];
+    for(let x=Math.floor(w*.12);x<Math.ceil(w*.88);x++){
+      let j=(y*w+x)*4,r=p[j],g=p[j+1],b=p[j+2];
+      if(p[j+3]>128&&r>g+5&&r>b+12&&g>b-3&&r>40&&r<252&&r/(g+1)<2.25&&r/(b+1)<3.4)xs.push(x);
+    }
+    rows.push(xs);
+  }
+  let top=rows.findIndex((r,i)=>r.length>=Math.max(4,w*.035)&&rows.slice(i,i+4).filter(a=>a.length>=Math.max(3,w*.027)).length>=3);
+  let cx=.5,cy=.42,fw=Math.min(.70,photo.height/photo.width*.58);
+  if(top>=0){
+    let points=[];const end=Math.min(rows.length,top+Math.round(h*.43));
+    for(let y=top;y<end;y++)points.push(...rows[y]);
+    if(points.length>20){
+      points.sort((a,b)=>a-b);
+      let lo=points[Math.floor(points.length*.025)],hi=points[Math.floor(points.length*.975)];
+      let width=Math.max(w*.15,Math.min(w*.82,(hi-lo)*1.18));
+      cx=(lo+hi)/2/w;fw=width/w;
+      cy=(top-width*.075+width*1.48/2)/h;
+    }
+  }
+  const set=(id,v)=>$(id).value=Math.max(0,Math.min(100,v*100));
+  set('faceX',cx);set('faceY',cy);set('faceW',Math.max(.1,fw));
+}
+function refreshFrameControls(){$('faceFrameControls').hidden=original||$('depthMode').value!=='face'}
+function resample(){
+ if(!ready)return;
+ const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+ const d=+$('density').value,relief=$('depthMode').value==='face';
+ const frameWidth=photo.width*+$('faceW').value/100,frameHeight=frameWidth*1.48;
+ const ratio=original?550/660:relief?frameWidth/frameHeight:photo.width/photo.height;
+ const h=d,w=Math.max(12,Math.round(h*ratio));c.width=w;c.height=h;ctx.clearRect(0,0,w,h);
 if(original){ // Trace the head silhouette in normalized original-photo coordinates.
 ctx.save();ctx.scale(w/550,h/660);ctx.translate(-225,-175);ctx.beginPath();ctx.moveTo(290,460);ctx.bezierCurveTo(258,418,239,374,238,332);ctx.bezierCurveTo(222,272,285,220,350,207);ctx.bezierCurveTo(410,180,470,192,520,194);ctx.bezierCurveTo(586,177,663,170,709,224);ctx.bezierCurveTo(763,265,757,355,715,415);ctx.bezierCurveTo(699,452,681,476,673,524);ctx.bezierCurveTo(677,594,679,650,646,694);ctx.bezierCurveTo(610,765,550,806,474,809);ctx.bezierCurveTo(393,805,330,765,300,694);ctx.bezierCurveTo(277,645,283,573,282,521);ctx.closePath();ctx.clip();ctx.drawImage(photo,0,0,959,1280);ctx.restore();
-}else ctx.drawImage(photo,0,0,w,h);
-const data=ctx.getImageData(0,0,w,h).data,arr=[];spacing=480/h;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let j=(y*w+x)*4;if(data[j+3]<120)continue;arr.push((x-(w-1)/2)*spacing,(y-(h-1)/2)*spacing,data[j]/255,data[j+1]/255,data[j+2]/255)}count=arr.length/5;gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);$('stats').textContent=count.toLocaleString()+' objects · WebGL 3D';}
-function load(src,isOriginal){ready=false;original=isOriginal;photo=new Image();photo.onload=()=>{ready=true;$('thumb').src=src;resample()};photo.onerror=()=>fail('Unable to load this image. Please try another photo.');photo.src=src;}
+}else if(relief){
+   // Clip background to a gently tapered oval rather than creating a raised white wall.
+   ctx.save();ctx.scale(w,h);ctx.beginPath();ctx.moveTo(.5,.015);
+   ctx.bezierCurveTo(.83,.005,.98,.20,.985,.46);
+   ctx.bezierCurveTo(.99,.68,.83,.87,.66,.955);
+   ctx.bezierCurveTo(.56,1.01,.44,1.01,.34,.955);
+   ctx.bezierCurveTo(.17,.87,.01,.68,.015,.46);
+   ctx.bezierCurveTo(.02,.20,.17,.005,.5,.015);ctx.closePath();ctx.clip();
+   const sx=photo.width*+$('faceX').value/100-frameWidth/2;
+   const sy=photo.height*+$('faceY').value/100-frameHeight/2;
+   ctx.drawImage(photo,-sx/frameWidth,-sy/frameHeight,photo.width/frameWidth,photo.height/frameHeight);ctx.restore();
+ }else ctx.drawImage(photo,0,0,w,h);
+ const data=ctx.getImageData(0,0,w,h).data,arr=[];spacing=480/h;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let j=(y*w+x)*4;if(data[j+3]<120)continue;
+   const u=((x+.5)/w-.5)*2,t=(y+.5)/h;
+   arr.push((x-(w-1)/2)*spacing,(y-(h-1)/2)*spacing,data[j]/255,data[j+1]/255,data[j+2]/255,anatomicalDepth(u,t));
+ }
+ count=arr.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+ $('stats').textContent=count.toLocaleString()+' objects · '+(relief?'Face relief':'Brightness relief');
+}
+function load(src,isOriginal){ready=false;original=isOriginal;photo=new Image();photo.onload=()=>{ready=true;$('thumb').src=src;estimateFrame();refreshFrameControls();resample()};photo.onerror=()=>fail('Unable to load this image. Please try another photo.');photo.src=src;}
 load(PHOTO,true);
 let yaw=-.08,pitch=-.035,zoom=1.0,drag=false,last=[0,0],pointerMap=new Map(),prevPinch=0,userTouched=false,start=performance.now(),lastTime=start;
 function fit(){let dpr=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
@@ -71,7 +144,7 @@ let exporting=false,cancelGif=false;
 function renderScene(t,viewYaw=yaw,viewPitch=pitch,viewZoom=zoom){
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   if(!ready)return;
-  let v={Depth:+$('depth').value,Size:+$('size').value/100,Spacing:spacing,Contrast:+$('contrast').value/100,Cutoff:+$('cutoff').value/255,Yaw:viewYaw,Pitch:viewPitch,Aspect:canvas.width/canvas.height,Zoom:viewZoom*Math.min(1,canvas.width/canvas.height*1.1),Time:t,Wave:$('wave').checked?1:0,Reverse:$('reverse').checked?-1:1,Shape:shape==='pin'?2:shape==='sphere'?1:0};
+  let v={Depth:+$('depth').value,Size:+$('size').value/100,Spacing:spacing,Contrast:+$('contrast').value/100,Cutoff:+$('cutoff').value/255,Yaw:viewYaw,Pitch:viewPitch,Aspect:canvas.width/canvas.height,Zoom:viewZoom*Math.min(1,canvas.width/canvas.height*1.1),Time:t,Wave:$('wave').checked?1:0,Reverse:$('reverse').checked?-1:1,Shape:shape==='pin'?2:shape==='sphere'?1:0,FaceMode:$('depthMode').value==='face'?1:0};
   for(let k in v)gl.uniform1f(U[k],v[k]);
   gl.uniform1i(U.Palette,+$('palette').value);
   gl.drawArraysInstanced(gl.TRIANGLES,0,vertexCount,count);
@@ -90,9 +163,12 @@ canvas.addEventListener('pointerdown',e=>{if(exporting)return;canvas.setPointerC
 canvas.addEventListener('pointermove',e=>{if(exporting)return;if(!pointerMap.has(e.pointerId))return;pointerMap.set(e.pointerId,[e.clientX,e.clientY]);if(pointerMap.size===2){let [a,b]=[...pointerMap.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(prevPinch)zoom=Math.max(.45,Math.min(2.8,zoom*d/prevPinch));prevPinch=d}else{yaw+=(e.clientX-last[0])*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-last[1])*.006));last=[e.clientX,e.clientY]}});
 function up(e){pointerMap.delete(e.pointerId);prevPinch=0;drag=pointerMap.size>0;if(drag)last=[...pointerMap.values()][0]}
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('wheel',e=>{e.preventDefault();if(exporting)return;zoom=Math.max(.4,Math.min(3,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
+$('depthMode').addEventListener('change',()=>{refreshFrameControls();resample()});
+for(let k of ['faceX','faceY','faceW'])$(k).addEventListener('input',resample);
+$('autoFrame').onclick=()=>{estimateFrame();resample()};
 for(let k of ['density','depth','size','contrast','cutoff'])$(k).addEventListener('input',()=>{updateLabels();if(k==='density')resample()});updateLabels();
 $('shape').addEventListener('click',e=>{if(e.target.dataset.shape)setShape(e.target.dataset.shape)});
-$('reset').onclick=()=>{for(let k in settings)$(k).value=settings[k];$('auto').checked=true;$('wave').checked=false;$('reverse').checked=false;yaw=-.08;pitch=-.035;zoom=1;userTouched=false;setShape('cube');syncBackground();updateLabels();resample()};
+$('reset').onclick=()=>{for(let k in settings)$(k).value=settings[k];$('auto').checked=true;$('wave').checked=false;$('reverse').checked=false;yaw=-.08;pitch=-.035;zoom=1;userTouched=false;setShape('cube');syncBackground();estimateFrame();refreshFrameControls();updateLabels();resample()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{err.textContent='Fullscreen is not supported by this browser.';err.style.display='block';setTimeout(()=>err.style.display='none',2400)}};
 // GIF and PNG use the selected background; the checkerboard is a preview only.
 function composite(target,background=$('exportBg').value){
