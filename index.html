@@ -6,13 +6,13 @@
 <main class="layout"><section class="stage" id="stage" data-bg="white"><canvas id="art"></canvas><div class="stage-label"><b>IMAGE → GEOMETRY</b><span>Generative self-portrait</span></div><div class="hint">Drag to orbit · Scroll / pinch to zoom</div><div class="stats" id="stats">Loading…</div><div id="exportStatus" role="status" aria-live="polite" class="export-status" hidden></div><div class="error" id="error"></div></section>
 <aside class="side"><h2>Portrait controls</h2><div class="source"><img id="thumb" alt="Original photograph"><div><strong>Your photograph</strong><small>Image sampled locally</small><button id="upload" style="margin-top:6px;padding:4px 8px;font-size:11px">Change photo</button><input id="file" type="file" accept="image/*" hidden></div></div>
 <div class="group"><div class="label">Geometry</div><div class="segments" id="shape"><button data-shape="cube" class="active">Cubes</button><button data-shape="sphere">Spheres</button><button data-shape="pin">Pins</button></div>
-<div class="label">Depth mapping</div><select id="depthMode"><option value="face" selected>Face relief · outward</option><option value="brightness">Brightness · abstract</option></select><details id="faceFrameControls" hidden style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--muted);font-size:12px">Adjust face framing</summary><div class="label" style="margin-top:12px">Horizontal centre</div><input id="faceX" type="range" min="0" max="100" step=".5" value="50"><div class="label">Vertical centre</div><input id="faceY" type="range" min="0" max="100" step=".5" value="42"><div class="label">Face width</div><input id="faceW" type="range" min="10" max="100" step=".5" value="40"><button id="autoFrame" style="width:100%;font-size:12px">Auto frame</button><p class="note">Adjust the oval to align the forehead, eyes, nose and chin.</p></details><div class="label">Density <span class="val" id="densityV"></span></div><input id="density" type="range" min="36" max="150" value="108">
+<div class="label">Depth mapping</div><select id="depthMode"><option value="face" selected>Face relief · outward</option><option value="ai">AI depth · photo-specific</option><option value="brightness">Brightness · abstract</option></select><div id="aiPanel" hidden style="margin:0 0 16px;padding:12px;background:#242829;border:1px solid #414848;border-radius:9px"><div id="aiStatus" role="status" aria-live="polite" style="color:var(--accent);font-size:12px">AI depth is not loaded.</div><progress id="aiProgress" max="100" value="0" style="width:100%;margin:8px 0;accent-color:var(--accent)" hidden></progress><div id="aiActions" style="display:flex;gap:6px;margin-top:9px"><button id="aiRetry" style="font-size:12px;padding:6px 9px" hidden>Retry</button><button id="aiStop" style="font-size:12px;padding:6px 9px" hidden>Cancel</button></div><p class="note">First use downloads the model (around 27 MB, plus runtime). Depth is estimated locally on your device. Internet is required initially.</p></div><details id="faceFrameControls" hidden style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--muted);font-size:12px">Adjust face framing</summary><div class="label" style="margin-top:12px">Horizontal centre</div><input id="faceX" type="range" min="0" max="100" step=".5" value="50"><div class="label">Vertical centre</div><input id="faceY" type="range" min="0" max="100" step=".5" value="42"><div class="label">Face width</div><input id="faceW" type="range" min="10" max="100" step=".5" value="40"><button id="autoFrame" style="width:100%;font-size:12px">Auto frame</button><p class="note">Adjust the oval to align the forehead, eyes, nose and chin.</p></details><div class="label">Density <span class="val" id="densityV"></span></div><input id="density" type="range" min="36" max="150" value="108">
 <div class="label">Depth <span class="val" id="depthV"></span></div><input id="depth" type="range" min="0" max="240" value="160">
 <div class="label">Object size <span class="val" id="sizeV"></span></div><input id="size" type="range" min="25" max="160" value="95">
 <div class="label">Contrast <span class="val" id="contrastV"></span></div><input id="contrast" type="range" min="60" max="200" value="135">
 <div class="label">Dark pixel cutoff <span class="val" id="cutoffV"></span></div><input id="cutoff" type="range" min="0" max="70" value="4"></div>
 <div class="group"><div class="label">Palette</div><select id="palette"><option value="0">Silver / graphite</option><option value="1">Original colour</option><option value="2">Copper / amber</option><option value="3">Ice / electric blue</option></select><div class="label">Background (preview & export)</div><select id="exportBg"><option value="white" selected>White</option><option value="transparent">Transparent</option></select><label class="toggle">Auto orbit <input type="checkbox" id="auto" checked></label><label class="toggle">Breathing motion <input type="checkbox" id="wave"></label><label class="toggle">Reverse depth <input type="checkbox" id="reverse"></label></div>
-<div class="group"><h2 style="font-size:13px;margin-bottom:5px">How it works</h2><p class="note">Face relief uses an approximate anatomical depth template: nose, forehead, cheeks, lips and chin project toward the viewer; eyes and edges recede. Brightness still controls object size and colour. Switch to Brightness for the original abstract effect. This is a stylised relief, not a measured 3D scan.</p><p class="note">Your original photo stays in this file; new uploads are processed in your browser.</p><p class="note">Save GIF creates a slow 12-second, full 360° rotation of your current sculpture. Choose White or Transparent for GIF and PNG exports. Tap WhatsApp to share the animated file.</p></div></aside></main>
+<div class="group"><h2 style="font-size:13px;margin-bottom:5px">How it works</h2><p class="note">Face relief uses an approximate anatomical depth template: nose, forehead, cheeks, lips and chin project toward the viewer; eyes and edges recede. Brightness still controls object size and colour. AI depth estimates a photo-specific relative depth map, with a small anatomical stabilizer. Brightness mode preserves the original abstract effect. None of these modes is a measured 3D scan.</p><p class="note">Your original photo stays in this file; new uploads are processed in your browser.</p><p class="note">Save GIF creates a slow 12-second, full 360° rotation of your current sculpture. Choose White or Transparent for GIF and PNG exports. Tap WhatsApp to share the animated file.</p></div></aside></main>
 <dialog id="shareDialog" aria-labelledby="shareTitle">
   <div class="share-head"><h2 id="shareTitle">Share your animated portrait</h2><button id="shareClose" aria-label="Close sharing">✕</button></div>
   <img class="share-preview" id="sharePreview" alt="Generated animated portrait">
@@ -105,11 +105,130 @@ function estimateFrame(){
   const set=(id,v)=>$(id).value=Math.max(0,Math.min(100,v*100));
   set('faceX',cx);set('faceY',cy);set('faceW',Math.max(.1,fw));
 }
-function refreshFrameControls(){$('faceFrameControls').hidden=original||$('depthMode').value!=='face'}
+function refreshFrameControls(){
+  $('faceFrameControls').hidden=original||$('depthMode').value==='brightness';
+  $('aiPanel').hidden=$('depthMode').value!=='ai';
+}
+// Depth Anything V2 predicts relative inverse depth: higher means nearer.
+// All inference takes place in a dedicated browser worker; only model assets are fetched.
+function aiWorkerMain(){
+  let modelPromise=null,latest=null,busy=false;
+  const send=(id,state,info={})=>self.postMessage({id,state,...info});
+  async function getModel(id){
+    if(!modelPromise){
+      modelPromise=(async()=>{
+        send(id,'loading',{message:'Loading AI runtime…'});
+        const {pipeline,env,RawImage}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+        env.allowLocalModels=false;env.useBrowserCache=true;
+        // Single-threaded WASM works on GitHub Pages without cross-origin isolation.
+        if(env.backends?.onnx?.wasm)env.backends.onnx.wasm.numThreads=1;
+        const estimator=await pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{
+          device:'wasm',dtype:'q8',progress_callback:event=>{
+            if(event.status==='progress'){
+              const percent=Number(event.progress);
+              send(id,'loading',{message:'Downloading AI model…',percent:Number.isFinite(percent)?percent:null});
+            }else if(event.status==='initiate')send(id,'loading',{message:'Preparing AI model…'});
+          }
+        });
+        return {estimator,RawImage};
+      })().catch(e=>{modelPromise=null;throw e});
+    }
+    return modelPromise;
+  }
+  async function drain(){
+    if(busy)return;busy=true;
+    while(latest){
+      const job=latest;latest=null;
+      try{
+        const {estimator,RawImage}=await getModel(job.id);
+        if(latest)continue;
+        send(job.id,'estimating',{message:'Estimating individual facial depth…'});
+        const input=new RawImage(new Uint8ClampedArray(job.pixels),job.width,job.height,3);
+        const output=await estimator(input);
+        const result=Array.isArray(output)?output[0]:output;
+        const image=result?.depth;
+        if(!image?.data||!image.width||!image.height)throw Error('Depth model returned no image');
+        const n=image.width*image.height,channels=image.channels||Math.max(1,Math.floor(image.data.length/n));
+        const map=new Float32Array(n);
+        for(let i=0;i<n;i++)map[i]=image.data[i*channels]/255;
+        if(!latest)self.postMessage({id:job.id,state:'ready',width:image.width,height:image.height,map:map.buffer},[map.buffer]);
+      }catch(e){send(job.id,'error',{message:String(e?.message||e)})}
+    }
+    busy=false;
+  }
+  self.onmessage=e=>{latest=e.data;drain()};
+}
+let aiWorker=null,aiWorkerUrl=null,aiMap=null,aiJob=0,aiPending=false;
+function aiStatus(message,progress=null,working=false,retry=false){
+  $('aiStatus').textContent=message;$('aiProgress').hidden=!working;
+  if(progress===null)$('aiProgress').removeAttribute('value');else $('aiProgress').value=Math.max(0,Math.min(100,progress));
+  $('aiRetry').hidden=!retry;$('aiStop').hidden=!working;
+}
+function terminateAI(){
+  if(aiWorker)aiWorker.terminate();aiWorker=null;
+  if(aiWorkerUrl)URL.revokeObjectURL(aiWorkerUrl);aiWorkerUrl=null;aiPending=false;aiJob++;
+}
+function aiFail(message){
+  aiPending=false;aiMap=null;aiStatus('AI unavailable. Face-relief preview is active. '+message,null,false,true);if(!exporting)resample();
+}
+function getAIWorker(){
+  if(aiWorker)return aiWorker;
+  aiWorkerUrl=URL.createObjectURL(new Blob(['('+aiWorkerMain.toString()+')()'],{type:'text/javascript'}));
+  aiWorker=new Worker(aiWorkerUrl,{type:'module'});
+  aiWorker.onerror=e=>{const msg=e.message||'Could not start the model worker.';terminateAI();aiFail(msg)};
+  aiWorker.onmessage=e=>{
+    const d=e.data;if(d.id!==aiJob)return;
+    if(d.state==='loading')aiStatus(d.message,d.percent??null,true);
+    else if(d.state==='estimating')aiStatus(d.message,null,true);
+    else if(d.state==='ready'){
+      aiPending=false;
+      const values=new Float32Array(d.map);
+      if(values.length!==d.width*d.height||!values.length){aiFail('Invalid depth map.');return}
+      aiMap={data:values,width:d.width,height:d.height};
+      aiStatus('AI depth ready · individual photo',100,false);if(!exporting)resample();
+    }else if(d.state==='error')aiFail('Check your connection or try again.');
+  };
+  return aiWorker;
+}
+function requestAI(){
+  if(!ready||aiPending||aiMap||$('depthMode').value!=='ai')return;
+  aiPending=true;const id=++aiJob;
+  aiStatus('Preparing image and AI model…',null,true);
+  try{
+    const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+    const scale=Math.min(1,768/Math.max(photo.width,photo.height));
+    const w=Math.max(1,Math.round(photo.width*scale)),h=Math.max(1,Math.round(photo.height*scale));
+    c.width=w;c.height=h;ctx.drawImage(photo,0,0,w,h);
+    const rgba=ctx.getImageData(0,0,w,h).data,rgb=new Uint8ClampedArray(w*h*3);
+    for(let i=0,j=0;i<rgba.length;i+=4,j+=3){rgb[j]=rgba[i];rgb[j+1]=rgba[i+1];rgb[j+2]=rgba[i+2]}
+    getAIWorker().postMessage({id,width:w,height:h,pixels:rgb.buffer},[rgb.buffer]);
+  }catch(e){terminateAI();aiFail('Unable to initialise the browser model.')}
+}
+function invalidateAI(){aiJob++;aiPending=false;aiMap=null;aiStatus('AI depth is not loaded.')}
+$('aiRetry').onclick=()=>{terminateAI();aiMap=null;requestAI()};
+$('aiStop').onclick=()=>{terminateAI();$('depthMode').value='face';refreshFrameControls();resample()};
+function sampleAI(map,u,v){
+  if(!map)return NaN;
+  const x=Math.max(0,Math.min(map.width-1,u*(map.width-1))),y=Math.max(0,Math.min(map.height-1,v*(map.height-1)));
+  const x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(map.width-1,x0+1),y1=Math.min(map.height-1,y0+1),fx=x-x0,fy=y-y0;
+  const a=map.data[y0*map.width+x0],b=map.data[y0*map.width+x1],c=map.data[y1*map.width+x0],d=map.data[y1*map.width+x1];
+  return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+}
+function foregroundDepthRange(values){
+  const v=values.filter(Number.isFinite).sort((a,b)=>a-b);
+  if(v.length<2)return null;
+  const low=v[Math.floor((v.length-1)*.04)],high=v[Math.floor((v.length-1)*.96)];
+  return high-low>.006?{low,high}:null;
+}
+function photoSpecificDepth(raw,range,anatomy){
+  if(!range||!Number.isFinite(raw))return anatomy;
+  const scaled=Math.max(0,Math.min(1,(raw-range.low)/(range.high-range.low)));
+  return .88*(.06+scaled*1.15)+.12*anatomy;
+}
 function resample(){
  if(!ready)return;
  const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
- const d=+$('density').value,relief=$('depthMode').value==='face';
+ const d=+$('density').value,mode=$('depthMode').value,relief=mode!=='brightness',useAI=mode==='ai'&&!!aiMap;
  const frameWidth=photo.width*+$('faceW').value/100,frameHeight=frameWidth*1.48;
  const ratio=original?550/660:relief?frameWidth/frameHeight:photo.width/photo.height;
  const h=d,w=Math.max(12,Math.round(h*ratio));c.width=w;c.height=h;ctx.clearRect(0,0,w,h);
@@ -127,16 +246,30 @@ ctx.save();ctx.scale(w/550,h/660);ctx.translate(-225,-175);ctx.beginPath();ctx.m
    const sy=photo.height*+$('faceY').value/100-frameHeight/2;
    ctx.drawImage(photo,-sx/frameWidth,-sy/frameHeight,photo.width/frameWidth,photo.height/frameHeight);ctx.restore();
  }else ctx.drawImage(photo,0,0,w,h);
- const data=ctx.getImageData(0,0,w,h).data,arr=[];spacing=480/h;
+ const data=ctx.getImageData(0,0,w,h).data,arr=[],samples=[];spacing=480/h;
+ const cropX=original?225:photo.width*+$('faceX').value/100-frameWidth/2;
+ const cropY=original?175:photo.height*+$('faceY').value/100-frameHeight/2;
+ const cropW=original?550:frameWidth,cropH=original?660:frameHeight;
+ if(useAI){
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     let j=(y*w+x)*4;if(data[j+3]<120)continue;
+     samples.push(sampleAI(aiMap,(cropX+(x+.5)/w*cropW)/photo.width,(cropY+(y+.5)/h*cropH)/photo.height));
+   }
+ }
+ const range=useAI?foregroundDepthRange(samples):null;let sampleIndex=0;
+ if(useAI&&!range)aiStatus('AI map has too little depth contrast in this crop; face-relief preview is active.',null,false,false);
+ else if(useAI&&range)aiStatus('AI depth ready · individual photo',100,false);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    let j=(y*w+x)*4;if(data[j+3]<120)continue;
    const u=((x+.5)/w-.5)*2,t=(y+.5)/h;
-   arr.push((x-(w-1)/2)*spacing,(y-(h-1)/2)*spacing,data[j]/255,data[j+1]/255,data[j+2]/255,anatomicalDepth(u,t));
+   const anatomy=anatomicalDepth(u,t);
+   const z=useAI?photoSpecificDepth(samples[sampleIndex++],range,anatomy):anatomy;
+   arr.push((x-(w-1)/2)*spacing,(y-(h-1)/2)*spacing,data[j]/255,data[j+1]/255,data[j+2]/255,z);
  }
  count=arr.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
- $('stats').textContent=count.toLocaleString()+' objects · '+(relief?'Face relief':'Brightness relief');
+ $('stats').textContent=count.toLocaleString()+' objects · '+(useAI&&range?'AI depth':mode==='ai'?'Face-relief preview':relief?'Face relief':'Brightness relief');
 }
-function load(src,isOriginal){ready=false;original=isOriginal;photo=new Image();photo.onload=()=>{ready=true;$('thumb').src=src;estimateFrame();refreshFrameControls();resample()};photo.onerror=()=>fail('Unable to load this image. Please try another photo.');photo.src=src;}
+function load(src,isOriginal){ready=false;invalidateAI();original=isOriginal;photo=new Image();photo.onload=()=>{ready=true;$('thumb').src=src;estimateFrame();refreshFrameControls();resample();requestAI()};photo.onerror=()=>fail('Unable to load this image. Please try another photo.');photo.src=src;}
 load(PHOTO,true);
 let yaw=-.08,pitch=-.035,zoom=1.0,drag=false,last=[0,0],pointerMap=new Map(),prevPinch=0,userTouched=false,start=performance.now(),lastTime=start;
 function fit(){let dpr=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
@@ -144,7 +277,7 @@ let exporting=false,cancelGif=false;
 function renderScene(t,viewYaw=yaw,viewPitch=pitch,viewZoom=zoom){
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   if(!ready)return;
-  let v={Depth:+$('depth').value,Size:+$('size').value/100,Spacing:spacing,Contrast:+$('contrast').value/100,Cutoff:+$('cutoff').value/255,Yaw:viewYaw,Pitch:viewPitch,Aspect:canvas.width/canvas.height,Zoom:viewZoom*Math.min(1,canvas.width/canvas.height*1.1),Time:t,Wave:$('wave').checked?1:0,Reverse:$('reverse').checked?-1:1,Shape:shape==='pin'?2:shape==='sphere'?1:0,FaceMode:$('depthMode').value==='face'?1:0};
+  let v={Depth:+$('depth').value,Size:+$('size').value/100,Spacing:spacing,Contrast:+$('contrast').value/100,Cutoff:+$('cutoff').value/255,Yaw:viewYaw,Pitch:viewPitch,Aspect:canvas.width/canvas.height,Zoom:viewZoom*Math.min(1,canvas.width/canvas.height*1.1),Time:t,Wave:$('wave').checked?1:0,Reverse:$('reverse').checked?-1:1,Shape:shape==='pin'?2:shape==='sphere'?1:0,FaceMode:$('depthMode').value==='brightness'?0:1};
   for(let k in v)gl.uniform1f(U[k],v[k]);
   gl.uniform1i(U.Palette,+$('palette').value);
   gl.drawArraysInstanced(gl.TRIANGLES,0,vertexCount,count);
@@ -163,7 +296,7 @@ canvas.addEventListener('pointerdown',e=>{if(exporting)return;canvas.setPointerC
 canvas.addEventListener('pointermove',e=>{if(exporting)return;if(!pointerMap.has(e.pointerId))return;pointerMap.set(e.pointerId,[e.clientX,e.clientY]);if(pointerMap.size===2){let [a,b]=[...pointerMap.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(prevPinch)zoom=Math.max(.45,Math.min(2.8,zoom*d/prevPinch));prevPinch=d}else{yaw+=(e.clientX-last[0])*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-last[1])*.006));last=[e.clientX,e.clientY]}});
 function up(e){pointerMap.delete(e.pointerId);prevPinch=0;drag=pointerMap.size>0;if(drag)last=[...pointerMap.values()][0]}
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('wheel',e=>{e.preventDefault();if(exporting)return;zoom=Math.max(.4,Math.min(3,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
-$('depthMode').addEventListener('change',()=>{refreshFrameControls();resample()});
+$('depthMode').addEventListener('change',()=>{refreshFrameControls();resample();requestAI()});
 for(let k of ['faceX','faceY','faceW'])$(k).addEventListener('input',resample);
 $('autoFrame').onclick=()=>{estimateFrame();resample()};
 for(let k of ['density','depth','size','contrast','cutoff'])$(k).addEventListener('input',()=>{updateLabels();if(k==='density')resample()});updateLabels();
@@ -184,6 +317,7 @@ function downloadBlob(blob,name){
 }
 $('export').onclick=()=>{
   if(!ready||!count||exporting)return;
+  if($('depthMode').value==='ai'&&aiPending){$('aiStatus').textContent='Please wait until AI depth is ready before exporting.';return}
   let c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
   composite(c);c.toBlob(blob=>{if(blob)downloadBlob(blob,'self-algorithm-portrait.png')},'image/png');
 };
@@ -291,6 +425,7 @@ $('shareWhatsApp').onclick=()=>createGIF('share');
 async function createGIF(mode){
   const button=mode==='share'?$('shareWhatsApp'):$('gifExport');
   if(exporting){cancelGif=true;button.textContent='Cancelling…';button.disabled=true;return}
+  if($('depthMode').value==='ai'&&aiPending){$('aiStatus').textContent='Please wait until AI depth is ready before exporting.';return}
   if(!ready||!count){$('exportStatus').textContent='Please load a portrait first.';$('exportStatus').hidden=false;setTimeout(()=>$('exportStatus').hidden=true,2500);return}
   exporting=true;cancelGif=false;drag=false;pointerMap.clear();prevPinch=0;
   const status=$('exportStatus');
